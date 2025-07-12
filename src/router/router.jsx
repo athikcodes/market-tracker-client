@@ -1,0 +1,132 @@
+import { createBrowserRouter } from "react-router";
+import RouterLayout from "../Layout/RouterLayout";
+import Home from "../Pages/Home/Home/Home";
+import ProductDetails from "../Pages/Home/AllProducts/AllProducts";
+import ViewDetails from "../Pages/Home/Home/ViewDetails/ViewDetails";
+import AuthLayout from "../Layout/AuthLayout";
+import Register from "../Pages/Authentication/Register/Register";
+import Login from "../Pages/Authentication/Login/Login";
+import DashBoardLayout from "../Layout/DashBoardLayout";
+import ManageWatchlist from "../Pages/Dashboard/ManageWatchlist/ManageWatchlist";
+import Payment from "../Pages/Dashboard/Payment/Payment";
+import MyOrderlist from "../Pages/Dashboard/MyOrderlist/MyOrderlist";
+import AllProducts from "../Pages/Home/AllProducts/AllProducts";
+import ViewPriceTrends from "../Pages/Dashboard/ViewPriceTrends/ViewPriceTrends";
+import AddProduct from "../Pages/Dashboard/Vendor/AddProduct/AddProduct";
+import MyProducts from "../Pages/Dashboard/Vendor/MyProducts/MyProducts";
+import UpdateProduct from "../Pages/Dashboard/Vendor/UpdateProduct/UpdateProduct";
+import MakeAdmin from "../Pages/Dashboard/Admin/MakeAdmin.jsx/MakeAdmin";
+import AllUsers from "../Pages/Dashboard/Admin/AllUsers/AllUsers";
+import AdminAllProducts from "../Pages/Dashboard/Admin/AllProduct/AdminAllProducts";
+import PrivateRoutes from "../routes/PrivateRoutes";
+import AllOrders from "../Pages/Dashboard/Admin/AllOrders/AllOrders";
+
+
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <RouterLayout></RouterLayout>,
+    children:[
+
+        {
+            path:'/',
+            element:<Home></Home>
+
+        },
+        {
+          path: "/product/:id",
+          element: <PrivateRoutes>
+            <ViewDetails />
+          </PrivateRoutes>
+        },
+
+        {
+        path: "/all-products",
+        element: <AllProducts />,
+        }
+        
+    ]
+  },
+
+  {
+    path:'/',
+    element:<AuthLayout></AuthLayout>,
+    children:[
+      {
+        path:'register',
+        element:<Register></Register>
+
+      },
+      {
+        path:'login',
+        element:<Login></Login>
+      }
+    ]
+
+  },
+
+  {
+    path:'/dashboard',
+    element:<DashBoardLayout></DashBoardLayout>,
+    children:[
+      {
+        path:'watchList',
+        element:<ManageWatchlist></ManageWatchlist>
+      },
+      {
+          path:'myOrder',
+          element:<MyOrderlist></MyOrderlist>
+      },
+      {
+        path:'viewTrend',
+        element:<ViewPriceTrends></ViewPriceTrends>
+      },
+      {
+        path:'payment/:id',
+        element:<Payment></Payment>
+      },
+
+      //vendor route
+
+      {
+        path:'addProduct',
+        element:<AddProduct></AddProduct>
+
+      },
+      {
+        path:'myProducts',
+        element:<MyProducts></MyProducts>
+      },
+      {
+        path:'updateProduct/:id',
+        element:<UpdateProduct></UpdateProduct>
+      },
+
+      //make admin route
+
+      {
+        path:'makeAdmin',
+        element:<MakeAdmin></MakeAdmin>
+      },
+      {
+        path:'allUsers',
+        element:<AllUsers></AllUsers>
+      },
+      {
+        path:'AdminAllProduct',
+        element:<AdminAllProducts></AdminAllProducts>
+
+      },
+      {
+        path:'allOrders',
+        element:<AllOrders></AllOrders>
+
+      }
+
+
+
+
+
+    ]
+  }
+]);
