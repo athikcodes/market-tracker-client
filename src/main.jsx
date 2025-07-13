@@ -6,6 +6,9 @@ import { router } from './router/router.jsx'
 import { RouterProvider } from 'react-router'
 import AuthProvider from './Context/AuthContext/AuthProvider.jsx'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import "slick-carousel/slick/slick.css"; 
+import "slick-carousel/slick/slick-theme.css";
+
 
 const queryClient = new QueryClient()
 

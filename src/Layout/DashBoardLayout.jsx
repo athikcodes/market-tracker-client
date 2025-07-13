@@ -2,6 +2,7 @@ import { Heart, Home, ShoppingBag, TrendingUp } from 'lucide-react';
 import React from 'react';
 import { FaAccessibleIcon, FaListAlt, FaOilCan, FaPallet, FaPlusSquare, FaShoppingBag, FaUsers, FaUserShield } from 'react-icons/fa';
 import { NavLink, Outlet } from 'react-router';
+import Navbar from '../Pages/Shared/Navbar/Navbar';
 
 const DashBoardLayout = () => {
     return (
@@ -80,6 +81,23 @@ const DashBoardLayout = () => {
            <FaShoppingBag className="inline mr-2"></FaShoppingBag>All Orders
         </NavLink>
       </li>
+      <li>
+        <NavLink to='/dashboard/addAdvertisement'>
+           <FaShoppingBag className="inline mr-2"></FaShoppingBag>Add Advertisement
+        </NavLink>
+      </li>
+      <li>
+        <NavLink to='/dashboard/myAdvertisement'>
+           <FaShoppingBag className="inline mr-2"></FaShoppingBag>My Advertisement
+        </NavLink>
+      </li>
+      <li>
+        <NavLink to='/dashboard/allAdvertisement'>
+          All Advertisement
+        </NavLink>
+      </li>
+
+      
       
       
       

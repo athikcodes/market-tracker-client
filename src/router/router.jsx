@@ -20,6 +20,9 @@ import AllUsers from "../Pages/Dashboard/Admin/AllUsers/AllUsers";
 import AdminAllProducts from "../Pages/Dashboard/Admin/AllProduct/AdminAllProducts";
 import PrivateRoutes from "../routes/PrivateRoutes";
 import AllOrders from "../Pages/Dashboard/Admin/AllOrders/AllOrders";
+import AddAdvertisement from "../Pages/Dashboard/Vendor/AddAdvertisement/AddAdvertisement";
+import MyAdvertisements from "../Pages/Dashboard/Vendor/MyAdvertisement/MyAdvertisements";
+import AdminAllAdvertisements from "../Pages/Dashboard/Admin/AdminAllAdvertisements/AdminAllAdvertisements";
 
 
 export const router = createBrowserRouter([
@@ -101,6 +104,14 @@ export const router = createBrowserRouter([
         path:'updateProduct/:id',
         element:<UpdateProduct></UpdateProduct>
       },
+      {
+        path:'addAdvertisement',
+        element:<AddAdvertisement></AddAdvertisement>
+      },
+      {
+        path:'myAdvertisement',
+        element:<MyAdvertisements></MyAdvertisements>
+      },
 
       //make admin route
 
@@ -120,6 +131,11 @@ export const router = createBrowserRouter([
       {
         path:'allOrders',
         element:<AllOrders></AllOrders>
+
+      },
+      {
+        path:'allAdvertisement',
+        element:<AdminAllAdvertisements></AdminAllAdvertisements>
 
       }
 

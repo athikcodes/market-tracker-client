@@ -93,7 +93,7 @@ const AllUsers = () => {
                 <td>{user.name || 'N/A'}</td>
                 <td>{user.email}</td>
                 <td>
-                  <span className={`badge w-20 text-white ${
+                  <span className={`badge  w-20 text-white ${
                     user.role === 'admin' ? 'badge-success' :
                     user.role === 'vendor' ? 'badge-warning' : 'badge-info'
                   }`}>

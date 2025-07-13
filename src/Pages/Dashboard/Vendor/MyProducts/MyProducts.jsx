@@ -70,6 +70,7 @@ const MyProducts = () => {
                 <th>Price</th>
                 <th>Market</th>
                 <th>Date</th>
+                <th>Rejection Feedback</th>
                 <th>Status</th>
                 <th>Action</th>
               </tr>
@@ -83,6 +84,15 @@ const MyProducts = () => {
                   <td>৳{product.items?.[0]?.price || "N/A"}</td>
                   <td>{product.market_name}</td>
                   <td>{new Date(product.date).toLocaleDateString()}</td>
+
+                  <td>
+                    {product.rejectionFeedback ? (
+                      <span className="text-red-400 font-bold bg-gray-200 p-1 rounded">{product.rejectionFeedback}</span>
+                    ) : (
+                      <span className="text-gray-400">-</span>
+                    )}
+                  </td>
+
                   <td>
                     <span className={`badge ${product.status === 'approved' ? 'badge-success' : product.status === 'pending' ? 'badge-warning' : 'badge-error'}`}>
                       {product.status}

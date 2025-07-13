@@ -1,10 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import axiosSecure from '../../../../hooks/axiosSecure';
 
 const AdminAllProducts = () => {
+
+  const [selectedProductId, setSelectedProductId] = useState(null);
+  const [feedback, setFeedback] = useState('');
+
   const { data: products = [], refetch, isLoading } = useQuery({
     queryKey: ["allVendorProducts"],
     queryFn: async () => {
@@ -12,6 +16,21 @@ const AdminAllProducts = () => {
       return res.data;
     }
   });
+
+  const handleDenyWithFeedback = async () => {
+    try {
+      await axiosSecure.patch(`/admin/products/deny/${selectedProductId}`, {
+        rejectionFeedback: feedback
+      });
+      Swal.fire("Denied with feedback!", "", "success");
+      setFeedback('');
+      setSelectedProductId(null);
+      refetch();
+    } catch (error) {
+      console.error(error);
+      Swal.fire("Failed!", "Could not deny", "error");
+    }
+  };
 
   const handleApprove = async (id) => {
     try {
@@ -24,16 +43,16 @@ const AdminAllProducts = () => {
     }
   };
 
-  const handleDeny = async (id) => {
-    try {
-      await axiosSecure.patch(`/admin/products/deny/${id}`);
-      Swal.fire("Denied!", "", "success");
-      refetch();
-    } catch (error) {
-      console.error(error);
-      Swal.fire("Failed!", "Could not deny", "error");
-    }
-  };
+  // const handleDeny = async (id) => {
+  //   try {
+  //     await axiosSecure.patch(`/admin/products/deny/${id}`);
+  //     Swal.fire("Denied!", "", "success");
+  //     refetch();
+  //   } catch (error) {
+  //     console.error(error);
+  //     Swal.fire("Failed!", "Could not deny", "error");
+  //   }
+  // };
 
   if (isLoading) return <p className="text-center">Loading...</p>;
 
@@ -76,13 +95,13 @@ const AdminAllProducts = () => {
                   >
                     Approve
                   </button>
-                  <button
-                    className="btn btn-xs btn-warning"
+
+                  <button className="btn btn-xs btn-error"
                     disabled={product.status === "denied"}
-                    onClick={() => handleDeny(product._id)}
-                  >
+                    onClick={() => setSelectedProductId(product._id)}>
                     Deny
                   </button>
+
                   {/* Edit button */}
 
                   {(product.status === 'pending' || product.status === 'denied') && (
@@ -107,6 +126,25 @@ const AdminAllProducts = () => {
           </tbody>
         </table>
       </div>
+
+      {selectedProductId && (
+        <div className="fixed inset-0 bg-black bg-opacity-40 flex justify-center items-center">
+          <div className="bg-white p-4 rounded shadow w-80">
+            <h3 className="font-semibold mb-2">Rejection Feedback</h3>
+            <textarea
+              value={feedback}
+              onChange={e => setFeedback(e.target.value)}
+              className="textarea textarea-bordered w-full mb-3"
+              placeholder="Write feedback here..."
+            ></textarea>
+            <div className="flex justify-end gap-2">
+              <button className="btn btn-sm" onClick={() => setSelectedProductId(null)}>Cancel</button>
+              <button className="btn btn-sm btn-error" onClick={handleDenyWithFeedback}>Submit</button>
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 };
