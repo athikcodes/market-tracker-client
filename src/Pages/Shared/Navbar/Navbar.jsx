@@ -66,7 +66,7 @@ const Navbar = () => {
       {/* User Profile Picture with Hover Tooltip */}
       <div className="tooltip tooltip-bottom" data-tip={user.displayName || user.email}>
         <img
-          src={user.photoURL || "https://i.ibb.co/Yd9D8gL/default-avatar.png"}
+          src={user.photoURL || "https://i.ibb.co/fzCctPqq/pexels-sicula-d-664882594-31505955.jpg"}
           alt="User Avatar"
           className="w-8 h-8 rounded-full border-2 border-blue-300 cursor-pointer"
         />

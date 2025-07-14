@@ -2,33 +2,44 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import Lottie from "lottie-react";
 import registerAnim from "../../../assets/Animation - 1751967742273.json";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import useAuth from "../../../hooks/useAuth";
 import { toast, ToastContainer } from "react-toastify";
 import SocialLogin from "../../Shared/SocialLogin/SocialLogin";
+import { updateProfile } from "firebase/auth";
 
 const Register = () => {
     const {createUser} = useAuth()
+    const navigate = useNavigate();
+    const location = useLocation();
+    const from = location.state?.from || '/' ;
 
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm();
 
   const onSubmit = (data) => {
-  console.log("Register Data:", data);
-  
-  createUser(data.email, data.password)
-    .then(result => {
-      console.log(result);
-      toast.success("Registration Successful!");
-    })
-    .catch(error => {
-      console.error(error);
-      toast.error(`Registration Failed: ${error.message}`);
-    });
-};
+    createUser(data.email, data.password)
+      .then((result) => {
+        // ✅ Update Firebase user profile with name & photo
+        return updateProfile(result.user, {
+          displayName: data.name,
+          photoURL: data.photoURL
+        });
+      })
+      .then(() => {
+        toast.success("Registration Successful!");
+        reset(); 
+        navigate(from)
+      })
+      .catch((error) => {
+        console.error(error);
+        toast.error(`Registration Failed: ${error.message}`);
+      });
+  };
 
 
   return (

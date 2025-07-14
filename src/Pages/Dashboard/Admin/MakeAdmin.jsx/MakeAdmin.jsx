@@ -25,6 +25,8 @@ const MakeAdmin = () => {
     onSuccess: (data) => {
       toast.success(data.data.message);
       queryClient.invalidateQueries(['users']);
+      queryClient.invalidateQueries(['userRole']);
+
     },
     onError: () => {
       toast.error('Failed to update role');
@@ -61,21 +63,23 @@ const MakeAdmin = () => {
                 </td>
                 <td>
                   <button
-                    className={`btn btn-xs w-26 ${user.role === 'admin' ? 'btn-error' : 'btn-primary'}`}
-                    onClick={() => {
-                      Swal.fire({
-                        title: `Are you sure?`,
-                        text: `You want to ${user.role === 'admin' ? 'remove admin' : 'make admin'}?`,
-                        icon: 'question',
-                        showCancelButton: true,
-                        confirmButtonText: 'Yes',
-                      }).then((result) => {
-                        if (result.isConfirmed) toggleAdminMutation.mutate(user._id);
-                      });
-                    }}
-                  >
-                    {user.role === 'admin' ? 'Remove Admin' : 'Make Admin'}
-                  </button>
+                disabled={user.email === 'admin@gmail.com'} // optional: frontend disable
+                className={`btn btn-xs w-26 ${user.role === 'admin' ? 'btn-error' : 'btn-primary'}`}
+                onClick={() => {
+                  Swal.fire({
+                    title: `Are you sure?`,
+                    text: `You want to ${user.role === 'admin' ? 'remove admin' : 'make admin'}?`,
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                  }).then((result) => {
+                    if (result.isConfirmed) toggleAdminMutation.mutate(user._id);
+                  });
+                }}
+              >
+                {user.role === 'admin' ? 'Remove Admin' : 'Make Admin'}
+              </button>
+
                 </td>
               </tr>
             ))}

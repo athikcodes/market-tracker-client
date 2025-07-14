@@ -66,7 +66,7 @@ const AdminAllAdvertisements = () => {
     });
   };
 
-  if (isLoading) return <p className="text-center">Loading...</p>;
+  if (isLoading) return <span className="loading loading-dots loading-lg"></span>;
 
   return (
     <div className="p-4">

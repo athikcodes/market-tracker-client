@@ -9,7 +9,7 @@ const Banner = () => {
       className="relative h-[50vh] md:h-[55vh] flex items-center justify-center bg-cover bg-center max-w-11/12 m-auto mt-8 rounded"
       style={{
         backgroundImage:
-          "url('https://i.ibb.co/zhW7WHGX/Mother-Raw-Retail-6-950x-719d4791-ac6e-4bff-99e3-b20c97363733-950x.webp')",}}>
+          "url('https://i.ibb.co/9HFP4NzK/pexels-minan1398-1093837.jpg')",}}>
 
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-gradient-to-r  via-black/60 to-transparent"></div>
