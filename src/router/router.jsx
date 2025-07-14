@@ -25,6 +25,7 @@ import MyAdvertisements from "../Pages/Dashboard/Vendor/MyAdvertisement/MyAdvert
 import AdminAllAdvertisements from "../Pages/Dashboard/Admin/AdminAllAdvertisements/AdminAllAdvertisements";
 import Forbidden from "../Pages/Forbidden/Forbidden";
 import AdminRoutes from "../routes/AdminRoutes";
+import DashHome from "../Pages/Dashboard/DashHome/DashHome";
 
 
 export const router = createBrowserRouter([
@@ -79,6 +80,11 @@ export const router = createBrowserRouter([
     path:'/dashboard',
     element:<DashBoardLayout></DashBoardLayout>,
     children:[
+
+      {
+        index:true,
+        element:<DashHome></DashHome>
+      },
       {
         path:'watchList',
         element:<ManageWatchlist></ManageWatchlist>
