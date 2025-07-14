@@ -35,7 +35,7 @@ const Login = () => {
   return (
     <div className="mt-20 flex justify-center px-4">
       <div className="md:p-10 grid grid-cols-1 md:grid-cols-2 gap-7 items-center w-210">
-        {/* Form */}
+        
         <div className="shadow-lg rounded-2xl p-4">
           <ToastContainer />
           <h2 className="text-3xl font-bold mb-4 text-center">Login to Your Account</h2>

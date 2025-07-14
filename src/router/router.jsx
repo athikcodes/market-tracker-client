@@ -23,6 +23,8 @@ import AllOrders from "../Pages/Dashboard/Admin/AllOrders/AllOrders";
 import AddAdvertisement from "../Pages/Dashboard/Vendor/AddAdvertisement/AddAdvertisement";
 import MyAdvertisements from "../Pages/Dashboard/Vendor/MyAdvertisement/MyAdvertisements";
 import AdminAllAdvertisements from "../Pages/Dashboard/Admin/AdminAllAdvertisements/AdminAllAdvertisements";
+import Forbidden from "../Pages/Forbidden/Forbidden";
+import AdminRoutes from "../routes/AdminRoutes";
 
 
 export const router = createBrowserRouter([
@@ -46,6 +48,11 @@ export const router = createBrowserRouter([
         {
         path: "/all-products",
         element: <AllProducts />,
+        },
+
+        {
+          path:'/forbidden',
+          element:<Forbidden></Forbidden>
         }
         
     ]
@@ -117,25 +124,27 @@ export const router = createBrowserRouter([
 
       {
         path:'makeAdmin',
-        element:<MakeAdmin></MakeAdmin>
+        element:<AdminRoutes><MakeAdmin></MakeAdmin></AdminRoutes>
       },
       {
         path:'allUsers',
-        element:<AllUsers></AllUsers>
+        element:<AdminRoutes><AllUsers></AllUsers></AdminRoutes>
       },
       {
         path:'AdminAllProduct',
-        element:<AdminAllProducts></AdminAllProducts>
+        element:<AdminRoutes><AdminAllProducts></AdminAllProducts></AdminRoutes>
 
       },
       {
         path:'allOrders',
-        element:<AllOrders></AllOrders>
+        element:<AdminRoutes><AllOrders></AllOrders></AdminRoutes>
 
       },
       {
         path:'allAdvertisement',
-        element:<AdminAllAdvertisements></AdminAllAdvertisements>
+        element:<AdminRoutes>
+          <AdminAllAdvertisements></AdminAllAdvertisements>
+          </AdminRoutes>
 
       }
 
