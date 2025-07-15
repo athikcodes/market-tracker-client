@@ -51,13 +51,13 @@ const AuthProvider = ({ children }) => {
       if (currentUser) {
         try {
           // ✅ Save user to DB
-          await axios.put('http://localhost:5000/users', {
+          await axios.put('https://the-market-tracker-server.vercel.app/users', {
             name: currentUser.displayName || 'Anonymous',
             email: currentUser.email
           });
 
           // ✅ Get JWT token
-          const res = await axios.post('http://localhost:5000/jwt', {
+          const res = await axios.post('https://the-market-tracker-server.vercel.app/jwt', {
             email: currentUser.email
           });
           localStorage.setItem('access-token', res.data.token);

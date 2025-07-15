@@ -20,7 +20,7 @@ const PaymentForm = () => {
   const { data: product, isLoading } = useQuery({
     queryKey: ['product', id],
     queryFn: async () => {
-      const res = await axios.get(`http://localhost:5000/products/${id}`);
+      const res = await axios.get(`https://the-market-tracker-server.vercel.app/products/${id}`);
       return res.data;
     },
   });
@@ -35,7 +35,7 @@ const PaymentForm = () => {
       };
 
       axios
-        .post('http://localhost:5000/create-payment-intent', orderData)
+        .post('https://the-market-tracker-server.vercel.app/create-payment-intent', orderData)
         .then((res) => {
           setClientSecret(res.data.clientSecret);
         })
@@ -83,7 +83,7 @@ const PaymentForm = () => {
         market_name: product.market_name,
       };
 
-      await axios.post("http://localhost:5000/orders", order);
+      await axios.post("https://the-market-tracker-server.vercel.app/orders", order);
       setProcessing(false);
     }
   };

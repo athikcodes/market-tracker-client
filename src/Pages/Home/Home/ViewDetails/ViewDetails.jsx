@@ -18,14 +18,14 @@ const ViewDetails = () => {
 
   // Fetch product and review data
   useEffect(() => {
-    fetch(`http://localhost:5000/products/${id}`)
+    fetch(`https://the-market-tracker-server.vercel.app/products/${id}`)
       .then(res => res.json())
       .then(data => {
         setProduct(data);
         setPriceData(data.prices || []);
       });
 
-    fetch(`http://localhost:5000/reviews/${id}`)
+    fetch(`https://the-market-tracker-server.vercel.app/reviews/${id}`)
       .then(res => res.json())
       .then(data => setReviews(data));
   }, [id]);
@@ -41,7 +41,7 @@ const ViewDetails = () => {
     };
     console.log("Sending to Watchlist:", watchData);
 
-    axios.post('http://localhost:5000/watchlist', watchData)
+    axios.post('https://the-market-tracker-server.vercel.app/watchlist', watchData)
       .then(() => toast.success("Added to Watchlist!"))
       .catch(() => toast.error("Failed to add to watchlist."));
   };
@@ -61,7 +61,7 @@ const ViewDetails = () => {
       date: new Date().toISOString()
     };
 
-    fetch("http://localhost:5000/reviews", {
+    fetch("https://the-market-tracker-server.vercel.app/reviews", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(newReview)

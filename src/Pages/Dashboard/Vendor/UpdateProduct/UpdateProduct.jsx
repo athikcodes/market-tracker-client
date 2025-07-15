@@ -12,7 +12,7 @@ const UpdateProduct = () => {
 
   // Fetch product data by id
   useEffect(() => {
-    axios.get(`http://localhost:5000/products/${id}`)
+    axios.get(`https://the-market-tracker-server.vercel.app/products/${id}`)
       .then(res => {
         setProduct(res.data);
         setLoading(false);

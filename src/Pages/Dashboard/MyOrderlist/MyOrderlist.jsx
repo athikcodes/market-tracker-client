@@ -11,7 +11,7 @@ const MyOrderList = () => {
   const { data: orders = [], isLoading } = useQuery({
     queryKey: ['orders', user?.email],
     queryFn: async () => {
-      const res = await axios.get(`http://localhost:5000/orders/${user?.email}`);
+      const res = await axios.get(`https://the-market-tracker-server.vercel.app/orders/${user?.email}`);
       return res.data;
     },
   });

@@ -6,7 +6,7 @@ const HomeProductSection = () => {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    axios.get('http://localhost:5000/products/home')
+    axios.get('https://the-market-tracker-server.vercel.app/products/home')
       .then(res => setProducts(res.data))
       .catch(err => console.error('Error fetching home products:', err));
   }, []);

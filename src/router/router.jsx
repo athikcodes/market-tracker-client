@@ -48,7 +48,9 @@ export const router = createBrowserRouter([
 
         {
         path: "/all-products",
-        element: <AllProducts />,
+        element: <PrivateRoutes>
+          <AllProducts />
+        </PrivateRoutes>
         },
 
         {
@@ -78,7 +80,9 @@ export const router = createBrowserRouter([
 
   {
     path:'/dashboard',
-    element:<DashBoardLayout></DashBoardLayout>,
+    element:<PrivateRoutes>
+      <DashBoardLayout></DashBoardLayout>,
+    </PrivateRoutes>,
     children:[
 
       {

@@ -15,7 +15,7 @@ const ManageWatchlist = () => {
     queryKey: ['watchlist', user?.email],
     queryFn: async () => {
       if (!user?.email) return [];
-      const res = await axios.get(`http://localhost:5000/watchlist/${user.email}`);
+      const res = await axios.get(`https://the-market-tracker-server.vercel.app/watchlist/${user.email}`);
       return res.data;
     },
     enabled: !!user?.email,
@@ -37,7 +37,7 @@ const ManageWatchlist = () => {
     if (result.isConfirmed) {
       try {
         // Make DELETE request
-        await axios.delete(`http://localhost:5000/watchlist/${id}`);
+        await axios.delete(`https://the-market-tracker-server.vercel.app/watchlist/${id}`);
 
         toast.success("owww deleted successfully");
         refetch(); 

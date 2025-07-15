@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const axiosSecure = axios.create({
-  baseURL: 'http://localhost:5000' // change if needed
+  baseURL: 'https://the-market-tracker-server.vercel.app' // change if needed
 });
 
 axiosSecure.interceptors.request.use((config) => {
