@@ -13,31 +13,31 @@ const AllProducts = () => {
   const navigate = useNavigate();
 
   const { data: products = [], isLoading } = useQuery({
-  queryKey: ['products', sort, startDate, endDate],
-  queryFn: async () => {
-    const res = await axiosSecure.get('/products', {
-      params: { sort, startDate, endDate }
-    });
-    return res.data;
-  },
-});
+    queryKey: ['products', sort, startDate || null, endDate || null],
+    queryFn: async () => {
+      const params = {};
+      if (sort) params.sort = sort;
+      if (startDate) params.startDate = startDate;
+      if (endDate) params.endDate = endDate;
 
+      const res = await axiosSecure.get('/products', { params });
+      return res.data;
+    },
+    refetchOnWindowFocus: false
+  });
 
   const handleViewDetails = (id) => {
-    if (user) {
-      navigate(`/product/${id}`);
-    } else {
-      navigate('/login');
-    }
+    if (user) navigate(`/product/${id}`);
+    else navigate('/login');
   };
 
   return (
     <div className="p-6 max-w-7xl mx-auto mt-3">
-      <h2 className="text-2xl md:text-3xl font-extrabold text-center text-emerald-700 mb-9">
+      <h2 className="text-2xl md:text-3xl font-extrabold text-center text-emerald-700 mb-11">
         🌾 All Fresh Products at Your Fingertips
       </h2>
 
-      <div className="flex flex-wrap gap-4 mb-8 justify-center mt-6">
+      <div className="flex flex-wrap gap-4 mb-8 justify-center mt-7">
         <select
           className="select select-bordered"
           value={sort}
@@ -49,19 +49,28 @@ const AllProducts = () => {
         </select>
 
         <input
-  type="date"
-  className="input input-bordered"
-  value={startDate}
-  onChange={e => setStartDate(e.target.value)}
-/>
+          type="date"
+          className="input input-bordered"
+          value={startDate}
+          onChange={(e) => setStartDate(e.target.value)}
+        />
+        <input
+          type="date"
+          className="input input-bordered"
+          value={endDate}
+          onChange={(e) => setEndDate(e.target.value)}
+        />
 
-<input
-  type="date"
-  className="input input-bordered"
-  value={endDate}
-  onChange={e => setEndDate(e.target.value)}
-/>
-
+        <button
+          className="btn btn-sm"
+          onClick={() => {
+            setSort('');
+            setStartDate('');
+            setEndDate('');
+          }}
+        >
+          Reset Filter
+        </button>
       </div>
 
       {isLoading ? (
@@ -69,42 +78,47 @@ const AllProducts = () => {
       ) : products.length === 0 ? (
         <p className="text-gray-500">No products found.</p>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-7">
-          {products.map((product) => (
-            <motion.div
-              key={product._id}
-              whileHover={{ scale: 1.03 }}
-              className="card bg-base-100 shadow-xl rounded-xl"
-            >
-              <figure>
-                <img
-                  src={product.image}
-                  alt={product.items?.[0]?.name}
-                  className="h-48 w-full object-cover rounded-t-xl"
-                />
-              </figure>
-              <div className="p-4 space-y-2">
-                <p className="font-bold text-lg">{product.market_name}</p>
-                <p className="text-gray-500">
-                  Product: {product.items?.[0]?.name || 'Unnamed'}
-                </p>
-                <p className="text-gray-500">Vendor: {product.vendor_name}</p>
-                <p className="text-green-600 font-semibold">
-                  ৳ {product.items.reduce((sum, item) => sum + item.price, 0)}
-                </p>
-                <p className="text-xs text-gray-400">
-                  Date: {product.date}
-                </p>
-                <button
-                  onClick={() => handleViewDetails(product._id)}
-                  className="btn btn-sm btn-primary mt-2 w-full"
-                >
-                  View Details
-                </button>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 ">
+  {products.map((product) => (
+    <motion.div
+      key={product._id}
+      whileHover={{ scale: 1.02 }}
+      className="bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md transition duration-300 flex flex-col"
+    >
+      <figure>
+        <img
+          src={product.image}
+          alt={product.items?.[0]?.name}
+          className="h-48 w-full object-cover rounded-t-2xl"
+        />
+      </figure>
+      <div className="p-4 flex flex-col flex-grow">
+        <h3 className="font-semibold text-lg text-emerald-700 mb-1">
+          {product.market_name}
+        </h3>
+        <p className="text-gray-600 text-sm mb-1">
+          🌿 Product: {product.items?.[0]?.name || 'Unnamed'}
+        </p>
+        <p className="text-gray-500 text-sm mb-1">
+          🧑 Vendor: {product.vendor_name}
+        </p>
+        <p className="text-emerald-600 font-bold text-base mb-2">
+          ৳ {product.items?.[0]?.price || 0}
+        </p>
+        <p className="text-xs text-gray-400 mt-auto">
+          📅 Date: {product.date}
+        </p>
+        <button
+          onClick={() => handleViewDetails(product._id)}
+          className="btn btn-sm bg-emerald-600 hover:bg-emerald-700 text-white rounded-md mt-3 w-full"
+        >
+          View Details
+        </button>
+      </div>
+    </motion.div>
+  ))}
+</div>
+
       )}
     </div>
   );

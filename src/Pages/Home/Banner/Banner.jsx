@@ -21,15 +21,15 @@ const Banner = () => {
         transition={{ duration: 0.8 }}
         className="relative z-10 text-white text-left max-w-3xl px-6"
       >
-        <h1 className="text-3xl md:text-5xl font-bold leading-snug">
+        <h1 className="text-xl md:text-3xl lg:text-5xl font-bold leading-snug">
           বাজার যাচাই করে কিনুন, প্রতিদিনের দামে আত্মবিশ্বাস!
         </h1>
-        <p className="mt-4 text-base md:text-xl font-medium text-gray-200">
+        <p className="mt-4 text-base text-sm md:text-xl font-medium text-gray-200">
           প্রতিদিনের আপডেটেড কাঁচা বাজারের দামে চোখ রাখুন — নিজের বাজেটকে করুন স্মার্ট আর সাশ্রয়ী।
         </p>
 
         <Link to="/all-Products">
-          <button className="mt-6 px-6 py-3 bg-green-600 hover:bg-green-700 transition-all rounded-xl text-white font-semibold shadow-xl">
+          <button className="mt-6 lg:px-6 lg:py-3 md:px-4 md:py-2 px-2 py-2 bg-green-600 hover:bg-green-700 transition-all rounded-xl text-white font-semibold shadow-xl">
             🔍 আজকের বাজারদর দেখুন
           </button>
         </Link>
