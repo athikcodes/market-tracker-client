@@ -1,12 +1,47 @@
-# React + Vite
+# 🛒 Daily Price Tracker for Local Markets (কাঁচাবাজার)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A multi-role web application to track and analyze daily local market product prices.  
+Built with React, Node.js, Express, MongoDB, Firebase, Stripe, and modern UI libraries.
 
-Currently, two official plugins are available:
+**Live URL:** [ https://market-tracker-86a9f.web.app ]
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## Expanding the ESLint configuration
+## Purpose
+To help users easily view and track local market prices, allow vendors to add/update product prices, and enable admins to manage users & products.  
+It also features reviews, watchlists, and secure payments.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+
+## Key Features
+- ✅ User, Vendor, and Admin dashboards
+- 📦 Vendors can add daily market products & set prices
+- 📊 Product price trend visualization (Recharts)
+- ⭐ User reviews & ratings
+- ❤️ Watchlist / favorite products
+- 💰 Stripe payment integration
+- 🔒 JWT authentication & role-based authorization
+- 🔎 Search and filter products by name or market
+- 🛠️ Responsive, modern UI built with Tailwind & DaisyUI
+- 🧩 Protected routes & role-based dashboard access
+- 🔥 Firebase authentication (Email/Password & Google login)
+
+
+# NPM Packages Used
+- react
+- react-router-dom
+- react-hook-form
+- axios
+- react-toastify
+- @tanstack/react-query
+- firebase
+- framer-motion
+- lottie-react
+- react-icons
+- sweetalert2
+- recharts
+- stripe (backend)
+- @stripe/react-stripe-js & @stripe/stripe-js (frontend)
+
+- cors, dotenv, express, mongodb, jsonwebtoken (backend)
+
+

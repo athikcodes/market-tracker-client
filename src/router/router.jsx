@@ -26,6 +26,7 @@ import AdminAllAdvertisements from "../Pages/Dashboard/Admin/AdminAllAdvertiseme
 import Forbidden from "../Pages/Forbidden/Forbidden";
 import AdminRoutes from "../routes/AdminRoutes";
 import DashHome from "../Pages/Dashboard/DashHome/DashHome";
+import ErrorPage from "../components/ErrorPage/ErrorPage";
 
 
 export const router = createBrowserRouter([
@@ -56,6 +57,10 @@ export const router = createBrowserRouter([
         {
           path:'/forbidden',
           element:<Forbidden></Forbidden>
+        },
+        {
+          path:'*',
+          element:<ErrorPage></ErrorPage>
         }
         
     ]
