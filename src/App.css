@@ -1,2 +1,7 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+a.active{
+    background-color: #e5e7eb; /* Tailwind gray-200, adjust if needed */
+    color: black;
+}
