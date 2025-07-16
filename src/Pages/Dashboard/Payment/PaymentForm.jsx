@@ -91,7 +91,7 @@ const PaymentForm = () => {
   if (isLoading) return <p className="text-center mt-10">Loading product...</p>;
 
   return (
-    <div className="max-w-xl mx-auto p-6 shadow-lg mt-8 bg-white rounded-lg">
+    <div className="max-w-xl mx-auto p-6 shadow-lg mt-35 bg-white rounded-lg">
         <ToastContainer></ToastContainer>
         
       <h2 className="text-2xl font-bold mb-2">Pay for: {product.market_name}</h2>

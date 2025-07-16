@@ -105,7 +105,7 @@ const ViewDetails = () => {
       </div>
 
       {/* Vendor Info */}
-      <div className="bg-gray-50 p-4 border rounded">
+      <div className="bg-gray-50 p-4 shadow rounded ">
         <h3 className="text-lg font-semibold">👨‍🌾 Vendor Info</h3>
         <p>Name: {vendor_name}</p>
         <p>Email: {vendor_email}</p>
@@ -124,7 +124,7 @@ const ViewDetails = () => {
 
 
       {/* Review Section */}
-      <div className="space-y-4 mt-6">
+      <div className="space-y-5 mt-6 ">
         <h3 className="text-xl font-semibold">💬 Reviews</h3>
         <form onSubmit={handleReviewSubmit} className="space-y-2">
           <textarea
@@ -134,13 +134,14 @@ const ViewDetails = () => {
             placeholder="Your thoughts on the market prices..."
             required
           ></textarea>
+          
           <div className="flex items-center gap-2">
-            <span className="font-semibold">Rating:</span>
+            <span className="font-bold">Rating:</span>
             {[1, 2, 3, 4, 5].map(num => (
               <button
                 type="button"
                 key={num}
-                className={`text-xl ${num <= rating ? 'text-yellow-500' : 'text-gray-400'}`}
+                className={`text-2xl ${num <= rating ? 'text-yellow-500' : 'text-gray-400'}`}
                 onClick={() => setRating(num)}
               >★</button>
             ))}
@@ -150,7 +151,7 @@ const ViewDetails = () => {
 
         {/* Show all Reviews */}
         {reviews.map((r, idx) => (
-          <div key={idx} className="border p-3 rounded">
+          <div key={idx} className="shadow-xl p-3 rounded w-80">
             <div className="flex justify-between">
               <p className="font-semibold">{r.user_email}</p>
               <span className="text-yellow-500">{"★".repeat(r.rating)}</span>
