@@ -95,10 +95,10 @@ const Navbar = () => {
               <img
                 src={user.photoURL || "https://i.ibb.co/fzCctPqq/pexels-sicula-d-664882594-31505955.jpg"}
                 alt="User Avatar"
-                className="w-10 h-10 rounded-full border-2 border-green-200 cursor-pointer"
+                className="w-10 h-10 rounded-full border-1 border-green-300 cursor-pointer"
               />
             </div>
-            <button onClick={handleLogOut} className="btn btn-success btn-sm text-sm">LogOut</button>
+            <button onClick={handleLogOut} className="btn bg-emerald-400 btn-sm text-sm">LogOut</button>
           </>
         ) : (
           <Link to="/login" className="btn btn-success btn-sm text-sm">Login</Link>

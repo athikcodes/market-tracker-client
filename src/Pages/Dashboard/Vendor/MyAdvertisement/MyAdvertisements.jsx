@@ -33,7 +33,7 @@ const MyAdvertisements = () => {
       setEditingAd(null);
       refetch();
     } catch (error) {
-      console.error(error);
+      console.log(error);
       toast.error('Failed to update ad');
     }
   };

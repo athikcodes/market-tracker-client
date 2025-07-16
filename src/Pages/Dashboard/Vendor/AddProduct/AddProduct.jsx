@@ -49,7 +49,7 @@ const AddProduct = () => {
 
     try {
       await axiosSecure.post('/products/vendor', product);
-      toast.success(' Product added successfully (pending approval)');
+      toast.success(' Product added successfully');
       // reset
       setMarketName('');
       setMarketDesc('');

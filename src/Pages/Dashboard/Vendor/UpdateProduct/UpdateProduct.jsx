@@ -43,8 +43,8 @@ const UpdateProduct = () => {
 
     try {
       await axiosSecure.put(`/products/${id}`, updatedProduct);
-      toast.success('✅ Product updated successfully!');
-      navigate('/dashboard/myProducts'); // back to list
+      toast.success(' Product updated successfully!');
+      // navigate('/dashboard/myProducts'); // back to list
     } catch (error) {
       console.error(error);
       toast.error('❌ Failed to update product');
