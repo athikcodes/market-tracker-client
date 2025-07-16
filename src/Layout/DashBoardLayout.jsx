@@ -3,7 +3,8 @@ import React from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import {
   Home, Heart, ShoppingBag, TrendingUp, PlusSquare,
-  ListChecks, UserCircle2, ShieldUser, Users, Package, Menu
+  ListChecks, UserCircle2, ShieldUser, Users, Package, Menu,
+  Gift
 } from 'lucide-react';
 import useUserRole from '../hooks/useUserRole';
 import Navbar from '../Pages/Shared/Navbar/Navbar';
@@ -71,6 +72,7 @@ const DashBoardLayout = () => {
                   <li><NavLink to="/dashboard/AdminAllProduct"><Package size={18} /> All Product</NavLink></li>
                   <li><NavLink to="/dashboard/allOrders"><ShoppingBag size={18} /> All Orders</NavLink></li>
                   <li><NavLink to="/dashboard/allAdvertisement"><ListChecks size={18} /> All Advertisement</NavLink></li>
+                  <li><NavLink to="/dashboard/addOffer"><Gift size={18} />Add Offer</NavLink></li>
                   <li><NavLink to="/dashboard/makeAdmin"><ShieldUser size={18} /> Make Admin</NavLink></li>
                 </>
               )}

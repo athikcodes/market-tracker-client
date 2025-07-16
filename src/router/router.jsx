@@ -28,6 +28,8 @@ import AdminRoutes from "../routes/AdminRoutes";
 import DashHome from "../Pages/Dashboard/DashHome/DashHome";
 import ErrorPage from "../components/ErrorPage/ErrorPage";
 import VendorRoutes from "../routes/VendorRoutes";
+import AddOffer from "../Pages/Dashboard/Admin/AdminOffer/AddOffer";
+import Offers from "../Pages/Home/Offers/Offers";
 
 
 export const router = createBrowserRouter([
@@ -53,6 +55,11 @@ export const router = createBrowserRouter([
         element: <PrivateRoutes>
           <AllProducts />
         </PrivateRoutes>
+        },
+        
+        {
+          path:"/offers",
+          element:<Offers></Offers>
         },
 
         {
@@ -166,7 +173,15 @@ export const router = createBrowserRouter([
           <AdminAllAdvertisements></AdminAllAdvertisements>
           </AdminRoutes>
 
+      },
+
+      {
+        path:'addOffer',
+        element:<AdminRoutes>
+          <AddOffer></AddOffer>
+        </AdminRoutes>
       }
+
 
 
 

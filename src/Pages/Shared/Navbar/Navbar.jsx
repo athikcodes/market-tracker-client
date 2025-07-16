@@ -35,6 +35,18 @@ const Navbar = () => {
         All Product
       </NavLink>
     </li>
+    <li>
+      <NavLink 
+        to="/offers" 
+        className={({ isActive }) =>
+          isActive 
+          ? "pb-1 border-b-2 border-green-500 text-green-600 font-semibold text-base"
+          : "hover:text-green-600 text-base"
+        }
+      >
+        Offers
+      </NavLink>
+    </li>
 
     {user && (
       <li>

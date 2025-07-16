@@ -8,9 +8,9 @@ const Footer = () => {
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7 }}
-      className="bg-[#1c1c1c] text-white py-10 px-6  "
+      className="bg-[#1c1c1c] text-white py-10 px-6   "
     >
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 ">
         {/* Logo & Description */}
         <div>
           <h2 className="text-2xl font-bold text-green-400 mb-2">🥦 Kachabazar</h2>
