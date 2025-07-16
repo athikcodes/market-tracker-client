@@ -27,6 +27,7 @@ import Forbidden from "../Pages/Forbidden/Forbidden";
 import AdminRoutes from "../routes/AdminRoutes";
 import DashHome from "../Pages/Dashboard/DashHome/DashHome";
 import ErrorPage from "../components/ErrorPage/ErrorPage";
+import VendorRoutes from "../routes/VendorRoutes";
 
 
 export const router = createBrowserRouter([
@@ -115,24 +116,28 @@ export const router = createBrowserRouter([
 
       {
         path:'addProduct',
-        element:<AddProduct></AddProduct>
+        element:<VendorRoutes>
+          <AddProduct></AddProduct>
+        </VendorRoutes>
 
       },
       {
         path:'myProducts',
-        element:<MyProducts></MyProducts>
+        element:<VendorRoutes>
+          <MyProducts></MyProducts>
+        </VendorRoutes>
       },
       {
         path:'updateProduct/:id',
-        element:<UpdateProduct></UpdateProduct>
+        element:<VendorRoutes><UpdateProduct></UpdateProduct></VendorRoutes>
       },
       {
         path:'addAdvertisement',
-        element:<AddAdvertisement></AddAdvertisement>
+        element:<VendorRoutes><AddAdvertisement></AddAdvertisement></VendorRoutes>
       },
       {
         path:'myAdvertisement',
-        element:<MyAdvertisements></MyAdvertisements>
+        element:<VendorRoutes><MyAdvertisements></MyAdvertisements></VendorRoutes>
       },
 
       //make admin route

@@ -14,7 +14,7 @@ const HomeProductSection = () => {
   return (
     <div className="max-w-9/12 mx-auto  py-12 ">
       
-     <h2 className="text-3xl md:text-4xl font-extrabold mb-6 text-center leading-snug">
+     <h2 className="text-2xl md:text-4xl font-extrabold mb-6 text-center leading-snug">
   🥦 <span className="text-emerald-600">Find the Best Deals on Fresh Products</span><br />
     <span className="text-gray-600 text-lg md:text-xl font-semibold">Smart Choices for a Savvy Shopper!</span>
   </h2>

@@ -24,7 +24,7 @@ const Register = () => {
   const onSubmit = (data) => {
     createUser(data.email, data.password)
       .then((result) => {
-        // ✅ Update Firebase user profile with name & photo
+        //  Update Firebase user profile with name & photo
         return updateProfile(result.user, {
           displayName: data.name,
           photoURL: data.photoURL

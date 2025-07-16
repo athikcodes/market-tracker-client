@@ -2,6 +2,7 @@ import React from 'react';
 
 import { useLocation, useNavigate } from 'react-router';
 import useAuth from '../../../hooks/useAuth';
+import { toast } from 'react-toastify';
 
 const SocialLogin = () => {
     const {signInGoogle} =useAuth();
@@ -14,9 +15,11 @@ const SocialLogin = () => {
             signInGoogle()
             .then(result=>{
                 console.log(result)
+                toast.success("Social Login Successful!");
                 navigate(from)
             }).catch(error=>{
                 console.log(error)
+                toast.error('Social login failed')
             })
     }
     return (

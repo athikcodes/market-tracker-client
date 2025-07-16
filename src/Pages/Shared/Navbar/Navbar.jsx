@@ -91,7 +91,7 @@ const Navbar = () => {
         {user ? (
           <>
             {/* Profile pic with tooltip */}
-            <div className="tooltip tooltip-bottom mr-2" data-tip={user.displayName || user.email}>
+            <div className="tooltip tooltip-bottom mr-2" data-tip={  user.email || user.displayName}>
               <img
                 src={user.photoURL || "https://i.ibb.co/fzCctPqq/pexels-sicula-d-664882594-31505955.jpg"}
                 alt="User Avatar"

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { FaFacebook, FaTwitter, FaInstagram, FaEnvelope, FaPhone } from "react-icons/fa";
+import { NavLink } from "react-router";
 
 const Footer = () => {
   return (
@@ -22,10 +23,10 @@ const Footer = () => {
         <div>
           <h3 className="text-xl font-semibold mb-2 text-green-400">Quick Links</h3>
           <ul className="space-y-1 text-gray-300 text-sm">
-            <li><a href="/" className="hover:text-green-300">Home</a></li>
-            <li><a href="/allProducts" className="hover:text-green-300">All Products</a></li>
-            <li><a href="/offers" className="hover:text-green-300">Offers</a></li>
-            <li><a href="/login" className="hover:text-green-300">Login</a></li>
+            <li><NavLink to="/" className="hover:text-green-300 p-0.5">Home</NavLink></li>
+            <li><NavLink to="/all-products" className="hover:text-green-300">All Products</NavLink></li>
+            <li><NavLink to="/offers" className="hover:text-green-300">Offers</NavLink></li>
+            <li><NavLink to="/login" className="hover:text-green-300">Login</NavLink></li>
           </ul>
         </div>
 
