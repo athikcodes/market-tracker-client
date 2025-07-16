@@ -41,8 +41,7 @@ const AllProducts = () => {
         <select
           className="select select-bordered"
           value={sort}
-          onChange={(e) => setSort(e.target.value)}
-        >
+          onChange={(e) => setSort(e.target.value)}>
           <option value="">Default</option>
           <option value="price_asc">Price low to high</option>
           <option value="price_desc">Price high to low</option>
@@ -52,8 +51,7 @@ const AllProducts = () => {
           type="date"
           className="input input-bordered"
           value={startDate}
-          onChange={(e) => setStartDate(e.target.value)}
-        />
+          onChange={(e) => setStartDate(e.target.value)}/>
         <input
           type="date"
           className="input input-bordered"
@@ -67,14 +65,17 @@ const AllProducts = () => {
             setSort('');
             setStartDate('');
             setEndDate('');
-          }}
-        >
+          }}>
           Reset Filter
         </button>
       </div>
 
       {isLoading ? (
-        <p className="text-center">Loading products...</p>
+
+      <div className="flex justify-center items-center h-screen">
+      <div className="w-13 h-13 border-4 border-green-500 border-t-transparent rounded-full animate-spin"></div>
+      </div>
+ 
       ) : products.length === 0 ? (
         <p className="text-gray-500">No products found.</p>
       ) : (
@@ -92,28 +93,34 @@ const AllProducts = () => {
           className="h-48 w-full object-cover rounded-t-2xl"
         />
       </figure>
+
       <div className="p-4 flex flex-col flex-grow">
         <h3 className="font-semibold text-lg text-emerald-700 mb-1">
           {product.market_name}
         </h3>
+
         <p className="text-gray-600 text-sm mb-1">
           🌿 Product: {product.items?.[0]?.name || 'Unnamed'}
         </p>
+
         <p className="text-gray-500 text-sm mb-1">
           🧑 Vendor: {product.vendor_name}
         </p>
+
         <p className="text-emerald-600 font-bold text-base mb-2">
           ৳ {product.items?.[0]?.price || 0}
         </p>
+
         <p className="text-xs text-gray-400 mt-auto">
           📅 Date: {product.date}
         </p>
+
         <button
           onClick={() => handleViewDetails(product._id)}
-          className="btn btn-sm bg-emerald-600 hover:bg-emerald-700 text-white rounded-md mt-3 w-full"
-        >
+          className="btn btn-sm bg-emerald-600 hover:bg-emerald-700 text-white rounded-md mt-3 w-full">
           View Details
         </button>
+
       </div>
     </motion.div>
   ))}
