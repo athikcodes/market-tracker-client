@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import axiosSecure from '../../../../hooks/axiosSecure';
+import { toast, ToastContainer } from 'react-toastify';
 
 const AdminAllProducts = () => {
 
@@ -43,22 +44,36 @@ const AdminAllProducts = () => {
     }
   };
 
-  // const handleDeny = async (id) => {
-  //   try {
-  //     await axiosSecure.patch(`/admin/products/deny/${id}`);
-  //     Swal.fire("Denied!", "", "success");
-  //     refetch();
-  //   } catch (error) {
-  //     console.error(error);
-  //     Swal.fire("Failed!", "Could not deny", "error");
-  //   }
-  // };
+    const handleDelete = (id) => {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Yes, delete it!"
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          await axiosSecure.delete(`/products/${id}`);
+          toast.success( "Product has been deleted.");
+          refetch();
+        } catch (error) {
+          console.error(error);
+          toast.error("Failed delete!");
+        }
+      }
+    });
+  };
+
 
   if (isLoading) return <p className="text-center">Loading...</p>;
 
   return (
     <div className="p-4">
       <h2 className="text-xl font-semibold mb-4">All Vendor Products</h2>
+      <ToastContainer></ToastContainer>
       <div className="overflow-x-auto">
         <table className="table table-zebra">
           <thead>
@@ -80,7 +95,7 @@ const AdminAllProducts = () => {
                 <td>{product.items?.[0]?.name || 'N/A'}</td>
                 <td>{product.date?.slice(0, 10)}</td>
                 <td>
-                  <span className={`badge 
+                  <span className={`badge w-20 
                     ${product.status === "approved" ? "badge-success" :
                       product.status === "pending" ? "badge-warning" : "badge-error"}`}>
                     {product.status}
@@ -104,14 +119,19 @@ const AdminAllProducts = () => {
 
                   {/* Edit button */}
 
-                  {(product.status === 'pending' || product.status === 'denied') && (
                         <Link
                         to={`/dashboard/updateProduct/${product._id}`}
                         className="btn btn-xs btn-info"
                         >
-                        Edit
+                        Update
                         </Link>
-                    )}
+                        <button 
+                          className="btn btn-xs btn-error"
+                          onClick={() => handleDelete(product._id)}
+                        >
+                          Delete
+                        </button>
+
 
                 </td>
               </tr>
