@@ -7,13 +7,11 @@ const PrivateRoutes = ({children}) => {
     const location = useLocation();
 
     
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center min-h-screen">
-        <span className="loading loading-dots loading-lg"></span>
-      </div>
-    );
-  }
+    if (loading) return (
+    <div className="flex justify-center items-center h-screen">
+      <div className="w-13 h-13 border-4 border-green-500 border-t-transparent rounded-full animate-spin"></div>
+    </div>
+  );
 
     if(!user){
         return <Navigate to='/login' state={{ from: location.pathname}} replace></Navigate>
