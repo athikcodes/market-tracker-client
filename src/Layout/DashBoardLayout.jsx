@@ -49,7 +49,7 @@ const DashBoardLayout = () => {
             </div>
           </div>
 
-          <div className="drawer-side">
+          <div className="drawer-side mt-20">
             <label htmlFor="my-drawer" className="drawer-overlay"></label>
             <ul className="menu p-4 w-64 min-h-full bg-base-200 space-y-1">
               <li><NavLink to="/"><Home size={18} /> Home</NavLink></li>

@@ -82,7 +82,7 @@ const ViewDetails = () => {
   const { image, market_name, date, items, vendor_name, vendor_email, description, role } = product;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
+    <div className="max-w-5xl mx-auto px-4 py-8 space-y-8 mt-12">
       <ToastContainer></ToastContainer>
       <img src={image} alt={market_name} className="w-full h-[300px] object-cover rounded-xl" />
       <div>

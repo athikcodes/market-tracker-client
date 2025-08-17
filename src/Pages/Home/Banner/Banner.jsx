@@ -6,7 +6,7 @@ import { Link } from "react-router";
 const Banner = () => {
   return (
     <div
-      className="relative h-[50vh] md:h-[55vh] flex items-center justify-center bg-cover bg-center max-w-11/12 m-auto mt-8 rounded"
+      className="relative h-[50vh] md:h-[55vh] flex items-center justify-center bg-cover bg-center max-w-11/12 m-auto mt-25 rounded"
       style={{
         backgroundImage:
           "url('https://i.ibb.co/dwQ9zmHJ/istockphoto-1326769094-612x612.jpg')",}}>

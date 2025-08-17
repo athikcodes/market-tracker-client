@@ -30,9 +30,9 @@ const ExtraSections = () => {
 
       {/* Section 1: Marketplace Insights */}
       <section className="text-center space-y-8 ">
-        <h2 className="text-3xl lg:text-4xl font-extrabold">📊 Marketplace Insights</h2>
+        <h2 className="text-3xl lg:text-4xl font-extrabold mb-15">📊 Marketplace Insights</h2>
 
-        <div ref={ref} className="flex flex-wrap justify-center gap-8">
+        <div ref={ref} className="flex flex-wrap justify-center gap-8 ">
           {statsPages[currentPage - 1].map(stat => (
             <motion.div
               key={stat.id}
@@ -62,45 +62,6 @@ const ExtraSections = () => {
         </div>
       </section>
 
-      {/* Section 2: Why Choose Kachabazar */}
-      <section className="text-center space-y-10">
-  <h2 className="text-3xl lg:text-4xl font-extrabold">🌟 Why Choose Kachabazar?</h2>
-
-  <Marquee pauseOnHover speed={50} gradient={false}>
-    <motion.div
-      whileHover={{ y: -8 }}
-      className="bg-white shadow-lg rounded-3xl p-8 border-t-4 border-emerald-500 mx-4 w-72"
-    >
-      <h3 className="text-xl font-bold mb-2">Trusted Vendors</h3>
-      <p className="text-gray-600">All products come from verified local vendors ensuring quality & freshness.</p>
-    </motion.div>
-
-    <motion.div
-      whileHover={{ y: -8 }}
-      className="bg-white shadow-lg rounded-3xl p-8 border-t-4 border-emerald-500 mx-4 w-72"
-    >
-      <h3 className="text-xl font-bold mb-2">Real-Time Price Tracking</h3>
-      <p className="text-gray-600">Track daily market price changes and make smart buying decisions.</p>
-    </motion.div>
-
-    <motion.div
-      whileHover={{ y: -8 }}
-      className="bg-white shadow-lg rounded-3xl p-8 border-t-4 border-emerald-500 mx-4 w-72"
-    >
-      <h3 className="text-xl font-bold mb-2">Secure Payments</h3>
-      <p className="text-gray-600">Pay safely online using trusted payment gateways with full transparency.</p>
-    </motion.div>
-
-    {/* Optionally add more cards to make marquee look fuller */}
-    <motion.div
-      whileHover={{ y: -8 }}
-      className="bg-white shadow-lg rounded-3xl p-8 border-t-4 border-emerald-500 mx-4 w-72"
-    >
-      <h3 className="text-xl font-bold mb-2">Fast Delivery</h3>
-      <p className="text-gray-600">Get fresh products delivered quickly right to your doorstep.</p>
-    </motion.div>
-    </Marquee>
-    </section>
     </div>
   );
 };

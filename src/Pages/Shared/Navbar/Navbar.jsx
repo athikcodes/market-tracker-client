@@ -65,7 +65,7 @@ const Navbar = () => {
   </>;
 
   return (
-    <div className="navbar bg-base-100 shadow-sm pl-4 pr-4 lg:pl-14 lg:pr-20 p-3">
+    <div className="navbar bg-base-100 shadow-sm pl-4 pr-4 lg:pl-14 lg:pr-20 p-3 fixed top-0 left-0 z-50 ">
       {/* Left: Logo + mobile menu */}
       <div className="navbar-start">
         <div className="dropdown">
