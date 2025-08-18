@@ -4,13 +4,13 @@ import Marquee from "react-fast-marquee";
 
 const MarqueeSection = () => {
   return (
-    <div className="w-full bg-gray-100 py-10 overflow-hidden">
-      <section className="flex justify-center items-center space-x-6">
+    <div className="w-full bg-gray-100 py-16 overflow-hidden">
+      <section className="flex justify-center items-center">
         <Marquee pauseOnHover speed={50} gradient={false}>
           {/* Card 1 */}
           <motion.div
             whileHover={{ y: -8 }}
-            className="bg-white shadow-lg rounded-3xl p-6 border-t-4 border-emerald-500 mx-4 w-72 flex flex-col justify-between"
+            className="bg-white shadow-lg rounded-3xl p-6 border-t-4 border-emerald-500 mx-4 w-72 h-50 flex flex-col justify-between"
           >
             <h3 className="text-xl font-bold mb-2">Trusted Vendors</h3>
             <p className="text-gray-600 text-sm">
@@ -21,7 +21,7 @@ const MarqueeSection = () => {
           {/* Card 2 */}
           <motion.div
             whileHover={{ y: -8 }}
-            className="bg-white shadow-lg rounded-3xl p-6 border-t-4 border-emerald-500 mx-4 w-72 flex flex-col justify-between"
+            className="bg-white shadow-lg rounded-3xl p-6 border-t-4 border-emerald-500 mx-4 w-72 h-50 flex flex-col justify-between"
           >
             <h3 className="text-xl font-bold mb-2">Real-Time Price Tracking</h3>
             <p className="text-gray-600 text-sm">
@@ -32,7 +32,7 @@ const MarqueeSection = () => {
           {/* Card 3 */}
           <motion.div
             whileHover={{ y: -8 }}
-            className="bg-white shadow-lg rounded-3xl p-6 border-t-4 border-emerald-500 mx-4 w-72 flex flex-col justify-between"
+            className="bg-white shadow-lg rounded-3xl p-6 border-t-4 border-emerald-500 mx-4 w-72 h-50 flex flex-col justify-between"
           >
             <h3 className="text-xl font-bold mb-2">Secure Payments</h3>
             <p className="text-gray-600 text-sm">
@@ -43,7 +43,7 @@ const MarqueeSection = () => {
           {/* Card 4 */}
           <motion.div
             whileHover={{ y: -8 }}
-            className="bg-white shadow-lg rounded-3xl p-6 border-t-4 border-emerald-500 mx-4 w-72 flex flex-col justify-between"
+            className="bg-white shadow-lg rounded-3xl p-6 border-t-4 border-emerald-500 mx-4 w-72 h-50 flex flex-col justify-between"
           >
             <h3 className="text-xl font-bold mb-2">Fast Delivery</h3>
             <p className="text-gray-600 text-sm">
