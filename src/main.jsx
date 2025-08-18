@@ -10,6 +10,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 
+
 const queryClient = new QueryClient()
 
 createRoot(document.getElementById('root')).render(
@@ -18,7 +19,7 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
 
     <QueryClientProvider client={queryClient}>
-    <AuthProvider>
+      <AuthProvider>
       <RouterProvider router={router} />
     </AuthProvider>
     </QueryClientProvider>

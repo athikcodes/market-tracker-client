@@ -5,7 +5,7 @@ import { FaUserShield, FaUsers, FaChartPie } from 'react-icons/fa';
 const AdminDashboardWelcome = ({ admin }) => {
   return (
     <motion.section
-      className="flex flex-col items-center justify-center min-h-[80vh] text-center bg-gradient-to-r from-indigo-100 to-blue-100 rounded-3xl p-8 shadow-xl mt-8 ml-5 mr-5"
+      className="flex flex-col items-center justify-center min-h-[80vh] text-center bg-gradient-to-r from-indigo-100 to-blue-100 rounded-3xl p-8 shadow-xl  ml-5 mr-5"
       initial={{ opacity: 0, y: 40 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
