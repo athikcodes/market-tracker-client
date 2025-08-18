@@ -44,14 +44,14 @@ const DashBoardLayout = () => {
             </div>
 
             {/* Main content */}
-            <div className="p-4">
+            <div className="p-4 mt-23">
               <Outlet />
             </div>
           </div>
 
-          <div className="drawer-side mt-20">
+          <div className="drawer-side ">
             <label htmlFor="my-drawer" className="drawer-overlay"></label>
-            <ul className="menu p-4 w-64 min-h-full bg-base-200 space-y-1">
+            <ul className="menu p-4 w-64 min-h-full bg-base-200 space-y-1 mt-20">
               <li><NavLink to="/"><Home size={18} /> Home</NavLink></li>
               <li><NavLink to="/dashboard/watchlist"><Heart size={18} /> Manage Watchlist</NavLink></li>
               <li><NavLink to="/dashboard/myOrder"><ShoppingBag size={18} /> My Order List</NavLink></li>

@@ -17,8 +17,8 @@ const Home = () => {
             <MarketOverview></MarketOverview>
             <HomeProductSection></HomeProductSection>
             <TrendingMarkets></TrendingMarkets>
-            <HowItWorks></HowItWorks>
             <AdvertisementWithExtras></AdvertisementWithExtras>
+            <HowItWorks></HowItWorks>
             <MarqueeSection></MarqueeSection>
             <ReviewSection></ReviewSection>
             

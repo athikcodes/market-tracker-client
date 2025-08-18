@@ -7,7 +7,7 @@ const RouterLayout = () => {
     return (
         <div>
             <Navbar></Navbar>
-            <div className='min-h-[calc(100vh-360px)]'>
+            <div className='min-h-[calc(100vh-360px)] mt-20'>
                 <Outlet></Outlet>
             </div>
             <Footer></Footer>
