@@ -32,12 +32,12 @@ const AllProducts = () => {
   };
 
   return (
-    <div className="p-6 max-w-7xl mx-auto mt-3">
+    <div className="py-4 max-w-11/12 mx-auto mt-5">
       <h2 className="text-2xl md:text-3xl font-extrabold text-center text-emerald-700 mb-11">
         🌾 All Fresh Products at Your Fingertips
       </h2>
 
-      <div className="flex flex-wrap gap-4 mb-8 justify-center mt-7">
+      <div className="flex flex-wrap gap-4 mb-8 justify-center mt-7 ">
         <select
           className="select select-bordered"
           value={sort}
@@ -72,14 +72,14 @@ const AllProducts = () => {
 
       {isLoading ? (
 
-      <div className="flex justify-center items-center h-screen">
+      <div className="flex justify-center items-center h-screen ">
       <div className="w-13 h-13 border-4 border-green-500 border-t-transparent rounded-full animate-spin"></div>
       </div>
  
       ) : products.length === 0 ? (
         <p className="text-gray-500">No products found.</p>
       ) : (
-<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 ">
+<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mt-3">
   {products.map((product) => (
     <motion.div
       key={product._id}
