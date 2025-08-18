@@ -48,7 +48,7 @@ const ExtraSections = () => {
           ))}
         </div>
 
-        {/* Pagination */}
+        {/* Pagination sector */}
         <div className="flex justify-center gap-2 ">
           {[...Array(totalPages)].map((_, idx) => (
             <button
