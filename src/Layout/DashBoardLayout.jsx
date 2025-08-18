@@ -44,7 +44,7 @@ const DashBoardLayout = () => {
             </div>
 
             {/* Main content */}
-            <div className="p-4 mt-23">
+            <div className="p-4 md:mt-20 lg:mt-23 ">
               <Outlet />
             </div>
           </div>

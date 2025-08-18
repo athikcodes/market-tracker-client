@@ -30,7 +30,7 @@ const ExtraSections = () => {
 
       {/* Section 1: Marketplace Insights */}
       <section className="text-center space-y-8 ">
-        <h2 className="text-3xl lg:text-4xl font-extrabold mb-15">📊 Marketplace Insights</h2>
+        <h2 className="text-3xl lg:text-4xl font-extrabold mb-18">📊 Marketplace Insights</h2>
 
         <div ref={ref} className="flex flex-wrap justify-center gap-8 ">
           {statsPages[currentPage - 1].map(stat => (
@@ -49,12 +49,12 @@ const ExtraSections = () => {
         </div>
 
         {/* Pagination */}
-        <div className="flex justify-center gap-2">
+        <div className="flex justify-center gap-2 ">
           {[...Array(totalPages)].map((_, idx) => (
             <button
               key={idx}
               onClick={() => setCurrentPage(idx + 1)}
-              className={`btn btn-sm lg:btn-md ${currentPage === idx + 1 ? 'btn-success' : 'btn-outline'} transition-all`}
+              className={`btn btn-sm mt-3 lg:btn-md ${currentPage === idx + 1 ? 'btn-success' : 'btn-outline'} transition-all`}
             >
               {idx + 1}
             </button>
