@@ -4,8 +4,8 @@ import Marquee from "react-fast-marquee";
 
 const MarqueeSection = () => {
   return (
-    <div className="pb-10 bg-gray-100 pt-10">
-      <section className="text-center space-y-10">
+    <div className="w-full bg-gray-100 py-10 overflow-hidden">
+      <section className="flex justify-center items-center space-x-6">
         <Marquee pauseOnHover speed={50} gradient={false}>
           {/* Card 1 */}
           <motion.div
